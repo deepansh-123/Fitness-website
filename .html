@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Your Fitness Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .slide {
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease-in-out;
+        }
+        
+        .smooth-transition {
+            transition: all 0.3s ease-in-out;
+        }
+        
+        input:checked + .toggle-dot {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- App Container -->
+    <div id="app" class="min-h-screen flex flex-col">
+        <!-- Navigation Progress -->
+        <div class="h-1 w-full bg-gray-200 fixed top-0 left-0 z-50">
+            <div id="progressBar" class="h-full bg-indigo-600 progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <!-- Screens Container -->
+        <div class="flex-grow relative overflow-hidden">
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="absolute inset-0 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-indigo-500 to-purple-600 text-white slide">
+                <div class="max-w-md mx-auto text-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e938eeb3-b9ee-4eb9-ad1a-f7d6c821aca2.png" alt="FitTrack app logo featuring a stylized mountain icon in purple with white text" class="w-30 h-30 mx-auto mb-6 rounded-2xl">
+                    <h1 class="text-4xl font-bold mb-4">Welcome to FitTrack</h1>
+                    <p class="text-lg mb-8">Your personal fitness companion to track workouts, set goals, and achieve lasting results.</p>
+                    <button onclick="nextScreen()" class="bg-white text-indigo-600 font-semibold px-8 py-3 rounded-full shadow-lg hover:bg-gray-100 smooth-transition focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-600">
+                        Get Started
+                    </button>
+                    <p class="mt-4">Already have an account? <a href="#" class="underline" onclick="showLogin()">Log In</a></p>
+                </div>
+            </div>
+
+            <!-- Onboarding Slides -->
+            <div id="onboardingContainer" class="absolute inset-0 hidden">
+                <div class="h-full flex overflow-hidden relative">
+                    <!-- Onboarding Slide 1 -->
+                    <div id="onboarding1" class="min-w-full h-full flex flex-col items-center justify-center p-6 bg-white slide">
+                        <div class="max-w-md mx-auto text-center">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1cc1079c-175e-49fc-9170-029f14461b34.png" alt="Illustration showing a mobile phone displaying workout stats with graphs and metrics" class="w-full mb-8 rounded-xl">
+                            <h2 class="text-2xl font-bold mb-4">Track Your Progress</h2>
+                            <p class="text-gray-600 mb-8">Record every workout and see your fitness journey unfold with detailed analytics and progress tracking.</p>
+                            <div class="flex justify-center space-x-2">
+                                <button onclick="prevOnboardingSlide()" class="text-indigo-600 hover:text-indigo-800 smooth-transition">&larr; Back</button>
+                                <button onclick="nextOnboardingSlide()" class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-indigo-700 smooth-transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Onboarding Slide 2 -->
+                    <div id="onboarding2" class="min-w-full h-full flex flex-col items-center justify-center p-6 bg-white slide">
+                        <div class="max-w-md mx-auto text-center">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d960cdd9-eab9-44db-ab13-b077d9835e1b.png" alt="Illustration of a healthy meal plan with various foods like vegetables, fish, and grains" class="w-full mb-8 rounded-xl">
+                            <h2 class="text-2xl font-bold mb-4">Personalized Nutrition</h2>
+                            <p class="text-gray-600 mb-8">Get customized meal plans tailored to your fitness goals and dietary preferences.</p>
+                            <div class="flex justify-center space-x-2">
+                                <button onclick="prevOnboardingSlide()" class="text-indigo-600 hover:text-indigo-800 smooth-transition">&larr; Back</button>
+                                <button onclick="nextOnboardingSlide()" class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-indigo-700 smooth-transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Onboarding Slide 3 -->
+                    <div id="onboarding3" class="min-w-full h-full flex flex-col items-center justify-center p-6 bg-white slide">
+                        <div class="max-w-md mx-auto text-center">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/af03f4bf-b976-491d-9b55-c501f23aaf7d.png" alt="Illustration of people exercising together in a park, showing community aspect" class="w-full mb-8 rounded-xl">
+                            <h2 class="text-2xl font-bold mb-4">Join the Community</h2>
+                            <p class="text-gray-600 mb-8">Connect with fellow fitness enthusiasts, share achievements, and stay motivated together.</p>
+                            <div class="flex justify-center space-x-2">
+                                <button onclick="prevOnboardingSlide()" class="text-indigo-600 hover:text-indigo-800 smooth-transition">&larr; Back</button>
+                                <button onclick="nextScreen()" class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-indigo-700 smooth-transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Continue</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Setup -->
+            <div id="profileSetup" class="absolute inset-0 bg-white hidden overflow-y-auto p-6 slide">
+                <div class="max-w-md mx-auto">
+                    <h2 class="text-2xl font-bold mb-6">Tell Us About You</h2>
+                    <p class="text-gray-600 mb-8">We'll use this information to personalize your fitness plan.</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Your name">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                            <div class="flex space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="male" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2">Male</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="female" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2">Female</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="other" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2">Other</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="age" class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                                <input type="number" id="age" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Years">
+                            </div>
+                            <div>
+                                <label for="weight" class="block text-sm font-medium text-gray-700 mb-1">Weight</label>
+                                <div class="relative">
+                                    <input type="number" id="weight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 pr-10" placeholder="kg">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-500">kg</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="height" class="block text-sm font-medium text-gray-700 mb-1">Height</label>
+                            <div class="relative">
+                                <input type="number" id="height" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 pr-10" placeholder="cm">
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-500">cm</div>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <div class="flex justify-between">
+                                <button onclick="prevScreen()" class="text-indigo-600 hover:text-indigo-800 smooth-transition px-4 py-2 rounded-lg">&larr; Back</button>
+                                <button onclick="nextScreen()" class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-indigo-700 smooth-transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Continue</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fitness Level Selection -->
+            <div id="fitnessLevel" class="absolute inset-0 bg-white hidden overflow-y-auto p-6 slide">
+                <div class="max-w-md mx-auto">
+                    <h2 class="text-2xl font-bold mb-6">Your Fitness Level</h2>
+                    <p class="text-gray-600 mb-8">Help us tailor workouts to your current abilities.</p>
+                    
+                    <div class="space-y-4">
+                        <div onclick="selectLevel('beginner')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer level-option">
+                            <div class="flex items-center">
+                                <div class="border border-gray-300 rounded-full w-5 h-5 flex items-center justify-center mr-3">
+                                    <div class="w-3 h-3 rounded-full bg-white level-check"></div>
+                                </div>
+                                <h3 class="font-medium">Beginner</h3>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-1 ml-8">Just starting out with regular exercise</p>
+                        </div>
+                        
+                        <div onclick="selectLevel('intermediate')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer level-option">
+                            <div class="flex items-center">
+                                <div class="border border-gray-300 rounded-full w-5 h-5 flex items-center justify-center mr-3">
+                                    <div class="w-3 h-3 rounded-full bg-white level-check"></div>
+                                </div>
+                                <h3 class="font-medium">Intermediate</h3>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-1 ml-8">Exercise regularly 2-3 times per week</p>
+                        </div>
+                        
+                        <div onclick="selectLevel('advanced')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer level-option">
+                            <div class="flex items-center">
+                                <div class="border border-gray-300 rounded-full w-5 h-5 flex items-center justify-center mr-3">
+                                    <div class="w-3 h-3 rounded-full bg-white level-check"></div>
+                                </div>
+                                <h3 class="font-medium">Advanced</h3>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-1 ml-8">Very active with 5+ workouts per week</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-8">
+                        <div class="flex justify-between">
+                            <button onclick="prevScreen()" class="text-indigo-600 hover:text-indigo-800 smooth-transition px-4 py-2 rounded-lg">&larr; Back</button>
+                            <button onclick="nextScreen()" class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-indigo-700 smooth-transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goal Selection -->
+            <div id="goalSelection" class="absolute inset-0 bg-white hidden overflow-y-auto p-6 slide">
+                <div class="max-w-md mx-auto">
+                    <h2 class="text-2xl font-bold mb-6">Your Fitness Goals</h2>
+                    <p class="text-gray-600 mb-8">What do you want to achieve with FitTrack?</p>
+                    
+                    <div class="space-y-4">
+                        <div onclick="toggleGoal('weight-loss')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer goal-option">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/702170fc-381d-4f0d-9ca6-3bd8fa9aece7.png" alt="Weight loss icon showing a downward trending arrow and scale" class="w-10 h-10 rounded-lg mr-3">
+                                    <div>
+                                        <h3 class="font-medium">Weight Loss</h3>
+                                        <p class="text-gray-500 text-sm">Shed excess weight and body fat</p>
+                                    </div>
+                                </div>
+                                <div class="relative inline-block w-10 mr-2 align-middle select-none">
+                                    <input type="checkbox" id="weight-loss" class="sr-only goal-checkbox">
+                                    <div class="block bg-gray-300 w-10 h-6 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition toggle-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div onclick="toggleGoal('muscle-gain')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer goal-option">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5e267c56-0a94-4f38-9217-8b8948f12f21.png" alt="Muscle gain icon showing an arm flexing with emphasis on biceps" class="w-10 h-10 rounded-lg mr-3">
+                                    <div>
+                                        <h3 class="font-medium">Muscle Gain</h3>
+                                        <p class="text-gray-500 text-sm">Build strength and muscle mass</p>
+                                    </div>
+                                </div>
+                                <div class="relative inline-block w-10 mr-2 align-middle select-none">
+                                    <input type="checkbox" id="muscle-gain" class="sr-only goal-checkbox">
+                                    <div class="block bg-gray-300 w-10 h-6 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition toggle-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div onclick="toggleGoal('endurance')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer goal-option">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1a533b7c-98bc-4062-ad3d-602b7115e093.png" alt="Endurance icon showing a heart with pulse waves" class="w-10 h-10 rounded-lg mr-3">
+                                    <div>
+                                        <h3 class="font-medium">Endurance</h3>
+                                        <p class="text-gray-500 text-sm">Improve cardiovascular fitness</p>
+                                    </div>
+                                </div>
+                                <div class="relative inline-block w-10 mr-2 align-middle select-none">
+                                    <input type="checkbox" id="endurance" class="sr-only goal-checkbox">
+                                    <div class="block bg-gray-300 w-10 h-6 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition toggle-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div onclick="toggleGoal('flexibility')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer goal-option">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/51d94b14-befa-4f2f-a0cb-55812eb0d61c.png" alt="Flexibility icon showing a person in yoga pose demonstrating stretch" class="w-10 h-10 rounded-lg mr-3">
+                                    <div>
+                                        <h3 class="font-medium">Flexibility</h3>
+                                        <p class="text-gray-500 text-sm">Increase mobility and range of motion</p>
+                                    </div>
+                                </div>
+                                <div class="relative inline-block w-10 mr-2 align-middle select-none">
+                                    <input type="checkbox" id="flexibility" class="sr-only goal-checkbox">
+                                    <div class="block bg-gray-300 w-10 h-6 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition toggle-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-8">
+                        <div class="flex justify-between">
+                            <button onclick="prevScreen()" class="text-indigo-600 hover:text-indigo-800 smooth-transition px-4 py-2 rounded-lg">&larr; Back</button>
+                            <button onclick="nextScreen()" class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-indigo-700 smooth-transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeframe Selection -->
+            <div id="timeframeSelection" class="absolute inset-0 bg-white hidden overflow-y-auto p-6 slide">
+                <div class="max-w-md mx-auto">
+                    <h2 class="text-2xl font-bold mb-6">Your Target Timeframe</h2>
+                    <p class="text-gray-600 mb-8">When would you like to achieve your goals?</p>
+                    
+                    <div class="space-y-4">
+                        <div onclick="selectTimeframe('1')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer timeframe-option">
+                            <h3 class="font-medium">1 Month</h3>
+                            <p class="text-gray-500 text-sm">Short-term goals and quick wins</p>
+                        </div>
+                        
+                        <div onclick="selectTimeframe('3')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer timeframe-option">
+                            <h3 class="font-medium">3 Months</h3>
+                            <p class="text-gray-500 text-sm">Substantial progress and habit formation</p>
+                        </div>
+                        
+                        <div onclick="selectTimeframe('6')" class="border border-gray-200 rounded-lg p-4 hover:border-indigo-300 smooth-transition cursor-pointer timeframe-option">
+                            <h3 class="font-medium">6 Months</h3>
+                            <p class="text-gray-500 text-sm">Transformational results</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-8">
+                        <div class="flex justify-between">
+                            <button onclick="prevScreen()" class="text-indigo-600 hover:text-indigo-800 smooth-transition px-4 py-2 rounded-lg">&larr; Back</button>
+                            <button onclick="nextScreen()" class="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow hover:bg-indigo-700 smooth-transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirmation Screen -->
+            <div id="confirmationScreen" class="absolute inset-0 bg-white hidden overflow-y-auto p-6 slide">
+                <div class="max-w-md mx-auto text-center">
+                    <div class="w-24 h-24 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-4">You're All Set!</h2>
+                    <p class="text-gray-600 mb-8">Your personalized fitness plan is ready. Let's start your journey to a healthier you!</p>
+                    
+                    <div class="bg-gray-50 rounded-xl p-6 mb-8 text-left">
+                        <h3 class="font-semibold text-gray-800 mb-3">Your Fitness Profile</h3>
+                        <div class="space-y-2">
+                            <p class="text-sm"><span class="text-gray-500">Goals:</span> <span id="confirmedGoals" class="font-medium">Weight Loss, Muscle Gain</span></p>
+                            <p class="text-sm"><span class="text-gray-500">Timeframe:</span> <span id="confirmedTimeframe" class="font-medium">3 Months</span></p>
+                            <p class="text-sm"><span class="text-gray-500">Level:</span> <span id="confirmedLevel" class="font-medium">Intermediate</span></p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="finishSetup()" class="bg-indigo-600 text-white font-semibold px-8 py-3 rounded-full shadow-lg hover:bg-indigo-700 smooth-transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 w-full">
+                        Start Your Journey
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Track current screen state
+        let currentScreen = 'welcome';
+        let currentOnboardingSlide = 1;
+        let selectedLevel = null;
+        let selectedGoals = [];
+        let selectedTimeframe = null;
+        
+        // Update progress bar
+        function updateProgress() {
+            let progress = 0;
+            switch(currentScreen) {
+                case 'welcome': progress = 0; break;
+                case 'onboarding': progress = 15 + (currentOnboardingSlide * 5); break;
+                case 'profile': progress = 30; break;
+                case 'fitnessLevel': progress = 50; break;
+                case 'goals': progress = 70; break;
+                case 'timeframe': progress = 90; break;
+                case 'confirmation': progress = 100; break;
+            }
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+        
+        // Handle screen transitions
+        function showScreen(screen) {
+            // Hide all screens
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('onboardingContainer').classList.add('hidden');
+            document.getElementById('profileSetup').classList.add('hidden');
+            document.getElementById('fitnessLevel').classList.add('hidden');
+            document.getElementById('goalSelection').classList.add('hidden');
+            document.getElementById('timeframeSelection').classList.add('hidden');
+            document.getElementById('confirmationScreen').classList.add('hidden');
+            
+            // Show requested screen
+            switch(screen) {
+                case 'welcome':
+                    document.getElementById('welcomeScreen').classList.remove('hidden');
+                    currentScreen = 'welcome';
+                    break;
+                case 'onboarding':
+                    document.getElementById('onboardingContainer').classList.remove('hidden');
+                    currentScreen = 'onboarding';
+                    showOnboardingSlide(1);
+                    break;
+                case 'profile':
+                    document.getElementById('profileSetup').classList.remove('hidden');
+                    currentScreen = 'profile';
+                    break;
+                case 'fitnessLevel':
+                    document.getElementById('fitnessLevel').classList.remove('hidden');
+                    currentScreen = 'fitnessLevel';
+                    break;
+                case 'goals':
+                    document.getElementById('goalSelection').classList.remove('hidden');
+                    currentScreen = 'goals';
+                    break;
+                case 'timeframe':
+                    document.getElementById('timeframeSelection').classList.remove('hidden');
+                    currentScreen = 'timeframe';
+                    break;
+                case 'confirmation':
+                    // Update confirmation screen with selected options
+                    document.getElementById('confirmedGoals').textContent = selectedGoals.join(', ') || 'Not selected';
+                    document.getElementById('confirmedTimeframe').textContent = selectedTimeframe ? `${selectedTimeframe} Months` : 'Not selected';
+                    document.getElementById('confirmedLevel').textContent = selectedLevel ? selectedLevel.charAt(0).toUpperCase() + selectedLevel.slice(1) : 'Not selected';
+                    
+                    document.getElementById('confirmationScreen').classList.remove('hidden');
+                    currentScreen = 'confirmation';
+                    break;
+            }
+            
+            updateProgress();
+        }
+        
+        // Navigation functions
+        function nextScreen() {
+            switch(currentScreen) {
+                case 'welcome': showScreen('onboarding'); break;
+                case 'onboarding': 
+                    if (currentOnboardingSlide === 3) {
+                        showScreen('profile'); 
+                    } else {
+                        nextOnboardingSlide();
+                    }
+                    break;
+                case 'profile': showScreen('fitnessLevel'); break;
+                case 'fitnessLevel': 
+                    // Validate selection
+                    if (!selectedLevel) {
+                        alert('Please select your fitness level');
+                        return;
+                    }
+                    showScreen('goals'); 
+                    break;
+                case 'goals': 
+                    // Validate at least one goal selected
+                    if (selectedGoals.length === 0) {
+                        alert('Please select at least one fitness goal');
+                        return;
+                    }
+                    showScreen('timeframe'); 
+                    break;
+                case 'timeframe': 
+                    // Validate timeframe selected
+                    if (!selectedTimeframe) {
+                        alert('Please select your target timeframe');
+                        return;
+                    }
+                    showScreen('confirmation'); 
+                    break;
+                case 'confirmation': finishSetup(); break;
+            }
+        }
+        
+        function prevScreen() {
+            switch(currentScreen) {
+                case 'onboarding': 
+                    if (currentOnboardingSlide === 1) {
+                        showScreen('welcome'); 
+                    } else {
+                        prevOnboardingSlide();
+                    }
+                    break;
+                case 'profile': showScreen('onboarding'); break;
+                case 'fitnessLevel': showScreen('profile'); break;
+                case 'goals': showScreen('fitnessLevel'); break;
+                case 'timeframe': showScreen('goals'); break;
+                case 'confirmation': showScreen('timeframe'); break;
+            }
+        }
+        
+        // Onboarding slides navigation
+        function showOnboardingSlide(slideNumber) {
+            document.getElementById('onboarding1').classList.add('hidden');
+            document.getElementById('onboarding2').classList.add('hidden');
+            document.getElementById('onboarding3').classList.add('hidden');
+            
+            document.getElementById(`onboarding${slideNumber}`).classList.remove('hidden');
+            currentOnboardingSlide = slideNumber;
+            updateProgress();
+        }
+        
+        function nextOnboardingSlide() {
+            if (currentOnboardingSlide < 3) {
+                showOnboardingSlide(currentOnboardingSlide + 1);
+            }
+        }
+        
+        function prevOnboardingSlide() {
+            if (currentOnboardingSlide > 1) {
+                showOnboardingSlide(currentOnboardingSlide - 1);
+            }
+        }
+        
+        // Fitness level selection
+        function selectLevel(level) {
+            selectedLevel = level;
+            
+            // Update UI
+            document.querySelectorAll('.level-option').forEach(el => {
+                el.classList.remove('border-indigo-500', 'bg-indigo-50');
+            });
+            
+            event.currentTarget.classList.add('border-indigo-500', 'bg-indigo-50');
+            
+            // Update checkmark
+            document.querySelectorAll('.level-check').forEach(el => {
+                el.classList.remove('bg-indigo-600');
+            });
+            
+            event.currentTarget.querySelector('.level-check').classList.add('bg-indigo-600');
+        }
+        
+        // Goal selection
+        function toggleGoal(goal) {
+            const checkbox = document.getElementById(goal);
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                if (!selectedGoals.includes(goal)) {
+                    selectedGoals.push(goal);
+                }
+                event.currentTarget.classList.add('border-indigo-500', 'bg-indigo-50');
+            } else {
+                selectedGoals = selectedGoals.filter(g => g !== goal);
+                event.currentTarget.classList.remove('border-indigo-500', 'bg-indigo-50');
+            }
+        }
+        
+        // Timeframe selection
+        function selectTimeframe(timeframe) {
+            selectedTimeframe = timeframe;
+            
+            // Update UI
+            document.querySelectorAll('.timeframe-option').forEach(el => {
+                el.classList.remove('border-indigo-500', 'bg-indigo-50');
+            });
+            
+            event.currentTarget.classList.add('border-indigo-500', 'bg-indigo-50');
+        }
+        
+        // Show login (placeholder)
+        function showLogin() {
+            alert('Login functionality would go here in a real implementation');
+        }
+        
+        // Finish setup (placeholder)
+        function finishSetup() {
+            alert('Congratulations! In a real app, you would now be directed to your personalized dashboard.');
+            
+            // Here you would typically:
+            // 1. Send all collected data to your backend
+            // 2. Redirect to the main app dashboard
+            // 3. Initialize the user's personalized experience
+        }
+        
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
+
